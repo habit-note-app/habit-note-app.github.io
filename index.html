@@ -37,6 +37,10 @@ button{font:inherit;color:var(--fg)}
 input[type=text],input[type=time]{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px;font:inherit;min-width:0;min-height:44px}
 form.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 form.add input[type=text]{flex:1 1 140px}
+form.add.col{flex-direction:column;flex-wrap:nowrap}
+form.add.col input[type=text]{flex:none;width:100%}
+form.add.col #hemoji{width:72px}
+.lab{display:flex;flex-direction:column;gap:4px;color:var(--mute);font-size:.85rem}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .nav b{font-size:1.05rem}
 .nav .btn{padding:8px 14px}
@@ -80,8 +84,10 @@ nav.tabs button.on{color:var(--acc)}
 
 <main id="v-habits" hidden>
   <div class="card"><h2>習慣を作る</h2>
-    <form class="add" id="hform" style="flex-direction:column">
-      <div style="display:flex;gap:8px"><input type="text" id="hemoji" value="⭐" maxlength="2" style="width:64px;text-align:center" aria-label="絵文字"><input type="text" id="hname" placeholder="例：朝の散歩" maxlength="40" required style="flex:1"></div>
+    <form class="add col" id="hform">
+      <label class="lab">習慣の内容<input type="text" id="hname" placeholder="例：朝の散歩・英語30分" maxlength="40" required></label>
+      <label class="lab">アイコン（絵文字1つ。そのままでOK）<input type="text" id="hemoji" value="⭐" style="width:72px;text-align:center"></label>
+      <div class="lab">くり返す曜日</div>
       <div class="chips" id="hdays"></div>
       <button class="btn" type="submit">追加</button>
     </form>
@@ -223,7 +229,7 @@ $("hform").onsubmit=e=>{
   e.preventDefault();
   const days=[...document.querySelectorAll("#hdays .chip.on")].map(c=>+c.dataset.d);
   if(!days.length){toast("曜日を1つ以上選んでください");return}
-  S.habits.push({id:uid(),name:$("hname").value.trim(),emoji:$("hemoji").value.trim()||"⭐",days,created:today()});
+  S.habits.push({id:uid(),name:$("hname").value.trim(),emoji:([...$("hemoji").value.trim()][0]||"⭐"),days,created:today()});
   $("hname").value="";save();render();toast("習慣を追加しました");
 };
 $("eform").onsubmit=e=>{
